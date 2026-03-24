@@ -3,8 +3,12 @@ import boto3
 import hashlib
 import os
 
-s3 = boto3.client('s3')
-kms = boto3.client('kms')
+
+region = os.environ.get('AWS_DEFAULT_REGION', 'eu-west-3')
+
+
+s3 = boto3.client('s3', region_name=region)
+kms = boto3.client('kms', region_name=region)
 
 BUCKET_NAME = os.environ.get('BUCKET_NAME', 'secure-shortener-vault-bucket')
 KMS_KEY_ID = os.environ.get('KMS_KEY_ID', 'alias/shortener-key')
